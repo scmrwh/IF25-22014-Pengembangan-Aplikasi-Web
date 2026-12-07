@@ -25,3 +25,14 @@ FROM krs k
 JOIN mahasiswa m ON k.mahasiswa_id = m.id
 JOIN matkul mk ON k.matkul_id = mk.id
 WHERE k.semester = 3;
+
+-- Bagian 1 Soal 4: Total SKS per mahasiswa di atas 6 (GROUP BY & HAVING)
+SELECT 
+    m.nim, 
+    m.nama, 
+    SUM(mk.sks) AS total_sks
+FROM krs k
+JOIN mahasiswa m ON k.mahasiswa_id = m.id
+JOIN matkul mk ON k.matkul_id = mk.id
+GROUP BY m.nim, m.nama
+HAVING SUM(mk.sks) > 6;
