@@ -57,6 +57,14 @@ def tambah_matkul(m: MatkulIn):
     baru = m.model_dump() # kalau belum ubah input dan masukkan list
     DATA.append(baru)
     return baru # mengembalikan data yang baru dibuat
-    
+
+@app.put("/matkul/{kode}", response_model=MatkulOut) # BAGIAN 3 SOAL 4: PUT /matkul/{kode}
+def update_matkul(kode: str, m: MatkulIn):  
+    for i, item in enumerate(DATA):
+        if item["kode"] == kode:
+           DATA[i] = m.model_dump()
+            return DATA[i] 
+    raise HTTPException(status_code=404, detail="Mata kuliah tidak ditemukan")
+
 # TODO 4: PUT /matkul/{kode} dan DELETE /matkul/{kode} (204)
 # TODO tingkat 3: CORSMiddleware untuk http://localhost:3000
