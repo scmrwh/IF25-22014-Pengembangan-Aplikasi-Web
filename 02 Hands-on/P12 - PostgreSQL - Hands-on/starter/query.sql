@@ -13,3 +13,15 @@ INSERT INTO krs (mahasiswa_id, matkul_id, semester) VALUES -- Mengambil 3 matkul
 ((SELECT id FROM mahasiswa WHERE nim = '124140161'), 1, 3),
 ((SELECT id FROM mahasiswa WHERE nim = '124140161'), 2, 3),
 ((SELECT id FROM mahasiswa WHERE nim = '124140161'), 3, 3);
+
+-- Bagian 1 Soal 3: Query KRS lengkap semester 3 (JOIN 3 tabel)
+SELECT 
+    m.nim, 
+    m.nama AS nama_mahasiswa, 
+    mk.kode, 
+    mk.nama AS nama_matkul, 
+    mk.sks
+FROM krs k
+JOIN mahasiswa m ON k.mahasiswa_id = m.id
+JOIN matkul mk ON k.matkul_id = mk.id
+WHERE k.semester = 3;
