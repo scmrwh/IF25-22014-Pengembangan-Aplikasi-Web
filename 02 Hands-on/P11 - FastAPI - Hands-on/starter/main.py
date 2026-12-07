@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field
 
 app = FastAPI(title="API KRS")
 
-# Tambahan CORS
+# Tambahan CORS (BAGIAN 1 SOAL 3)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:3000"],
@@ -24,18 +24,22 @@ def beranda():
     return {"pesan": "API KRS berjalan"}
 
 # TODO 1: GET /matkul dengan query sks (opsional) dan batas (bawaan 5 + A)
-@app.get("/matkul")
+@app.get("/matkul") # # BAGIAN 2 SOAL 1: GET /matkul 
 def daftar(sks: int | None = None, batas: int = 6):
     hasil = [m for m in DATA if sks is None or m["sks"] == sks]
     return hasil[:batas]
 
 # TODO 2: GET /matkul/{kode}, 404 bila tidak ada
-@app.get("/matkul/{kode}")
+@app.get("/matkul/{kode}") # BAGIAN 2 SOAL 2: GET /matkul/{kode}
 def detail(kode: str):
     for m in DATA:
         if m["kode"] == kode:
             return m
     raise HTTPException(status_code=404, detail="Mata kuliah tidak ditemukan")
+
+@app.get("/halo/{nama}") # BAGIAN 2 SOAL 4: GET /halo/{nama}
+def sapaan(nama: str):
+    return {"pesan": f"Halo, {nama}!"}
 
 # TODO 3: model MatkulIn dan POST /matkul (201, 409 bila kode sudah ada)
 # TODO 4: PUT /matkul/{kode} dan DELETE /matkul/{kode} (204)
