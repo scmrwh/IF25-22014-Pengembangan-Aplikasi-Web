@@ -10,3 +10,10 @@ with Session(engine) as db:
     # Eksekusi query dan cetak hasilnya
     for m in db.scalars(q):
         print(m.kode, "-", m.nama)
+
+    # --- Bagian 2 Soal 3: Menambah data baru ---
+    baru = Matkul(kode="IF25-21030", nama="Kecerdasan Buatan", sks=3)
+    db.add(baru)
+    db.commit()
+    db.refresh(baru)
+    print("Data berhasil ditambahkan:", baru.kode, baru.nama)
