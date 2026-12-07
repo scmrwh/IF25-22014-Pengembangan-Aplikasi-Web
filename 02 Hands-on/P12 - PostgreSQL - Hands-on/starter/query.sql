@@ -1,6 +1,15 @@
-# Bagian 1 Soal 1: Membuat database dan menjalankan schema & seed
+-- Bagian 1 Soal 1: Membuat database dan menjalankan schema & seed
 CREATE DATABASE krs_124140161;
 
-# Perintah schema.sql dan seed.sql dijalankan via terminal psql
-# psql -d krs_124140161 -f schema.sql
-# psql -d krs_124140161 -f seed.sql
+-- Perintah schema.sql dan seed.sql dijalankan via terminal psql
+-- psql -d krs_124140161 -f schema.sql
+-- psql -d krs_124140161 -f seed.sql
+
+-- Bagian 1 Soal 2: Tambah data diri & ambil 3 matkul
+INSERT INTO mahasiswa (nim, nama) VALUES --Memasukkan data ke tabel mahasiswa  
+('124140161', 'Suci Marwah Anissa');
+
+INSERT INTO krs (mahasiswa_id, matkul_id, semester) VALUES -- Mengambil 3 matkul untuk Suci di semester 3
+((SELECT id FROM mahasiswa WHERE nim = '124140161'), 1, 3),
+((SELECT id FROM mahasiswa WHERE nim = '124140161'), 2, 3),
+((SELECT id FROM mahasiswa WHERE nim = '124140161'), 3, 3);
