@@ -41,6 +41,13 @@ def detail(kode: str):
 def sapaan(nama: str):
     return {"pesan": f"Halo, {nama}!"}
 
+class MatkulIn(BaseModel): # BAGIAN 3 SOAL 1: Model Pydantic
+    kode: str = Field(pattern=r"^IF\d{2}-\d{5}$")
+    nama: str = Field(min_length=3)
+    sks: int = Field(ge=1, le=6)
+class MatkulOut(MatkulIn):
+    pass
+
 # TODO 3: model MatkulIn dan POST /matkul (201, 409 bila kode sudah ada)
 # TODO 4: PUT /matkul/{kode} dan DELETE /matkul/{kode} (204)
 # TODO tingkat 3: CORSMiddleware untuk http://localhost:3000
