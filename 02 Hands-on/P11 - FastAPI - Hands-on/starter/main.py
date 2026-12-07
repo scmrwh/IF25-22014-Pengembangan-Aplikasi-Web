@@ -41,6 +41,7 @@ def detail(kode: str):
 def sapaan(nama: str):
     return {"pesan": f"Halo, {nama}!"}
 
+# TODO 3: model MatkulIn dan POST /matkul (201, 409 bila kode sudah ada)
 class MatkulIn(BaseModel): # BAGIAN 3 SOAL 1: Model Pydantic
     kode: str = Field(pattern=r"^IF\d{2}-\d{5}$")
     nama: str = Field(min_length=3)
@@ -48,6 +49,14 @@ class MatkulIn(BaseModel): # BAGIAN 3 SOAL 1: Model Pydantic
 class MatkulOut(MatkulIn):
     pass
 
-# TODO 3: model MatkulIn dan POST /matkul (201, 409 bila kode sudah ada)
+@app.post("/matkul", response_model=MatkulOut, status_code=201) # BAGIAN 3 SOAL 2: POST /matkul
+def tambah_matkul(m: MatkulIn):
+    for item in DATA: # cek apakah kode sudah ada di List DATA
+        if item["kode"] == m.kode:
+            raise HTTPException(status_code=409, detail="Kode mata kuliah sudah terdaftar")
+    baru = m.model_dump() # kalau belum ubah input dan masukkan list
+    DATA.append(baru)
+    return baru # mengembalikan data yang baru dibuat
+    
 # TODO 4: PUT /matkul/{kode} dan DELETE /matkul/{kode} (204)
 # TODO tingkat 3: CORSMiddleware untuk http://localhost:3000
